@@ -1,55 +1,73 @@
-import random
-from flask import Flask
-from flask_cors import CORS  
+from flask import Flask, render_template
 
-# Correção: O correto é usar dois underscores a__name__ntes e depois ()
 app = Flask(__name__)
-CORS(app)
 
-from flask import Flask, jsonify
-
-visitas = 0  # Inicializa a variável global
+visitas=0
 
 @app.route("/")
 def index():
-    global visitas  # Permite modificar a variável global dentro da função
+    global visitas
     visitas = visitas + 1
-    return jsonify({"visitas": visitas})  # Passa um dicionário Python real
+    import random
+
+    minha_lista = ['gosto de robótica.', 'quero ter a minha própria empresa.', 'já construi uma parte de um robô.']
+    elemento_aleatorio = random.choice(minha_lista)
+
+    return render_template("index.html", visitas=visitas, curiosidade=elemento_aleatorio)
+
+app.run(host='0.0.0.0' , port=8083, debug=True)
 
 
 
-pokemons = [
-    {
-        "id": 1,
-        "nome": "Squirtle",
-        "tipo": "Água"
-    
-    },
-        {
-        "id": 2,
-        "nome": "Bulbasaur",
-        "tipo": "Planta e Veneno "
-    },
-]
 
 
- 
-
-@app.route("/pokémon")
-def pokémon():
-    return random.choice(pokemons)
 
 
-@app.route("/pokémon/<int:id>", methods=["GET"])
-def pokémon_id(id):
-    # Validação do ID fornecido na rota
-    if id < 1 or id > len(pokemons):
-        return "pokémon não encontrada", 404
-    return pokémon[id - 1]
 
 
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8083) 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

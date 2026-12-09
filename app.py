@@ -1,8 +1,23 @@
+from gpiozero import LED 
 from flask import Flask, render_template
 
 app = Flask(__name__)
 
+led = LED (20) 
+
 visitas=0
+
+@app.route("/led/<string:cmd>")
+def led(cmd):
+
+    if cmd == "on":
+        led.on()
+        return "LED Ligado"
+    elif cmd == "off":
+        led.off()
+        return "DESLIGADO"
+
+    return "ERROr"
 
 @app.route("/")
 def index():
